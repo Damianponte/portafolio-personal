@@ -1,0 +1,395 @@
+/* Poner todas las reglas a cero para márgenes, padding y box-sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* variables */
+:root {
+    /*variables tamaño*/
+    --font-size-base: 16px; 
+    --titulo: 2.5rem;    
+    --subtitulo: 1.75rem;
+    --h3:1.2rem;   
+    --texto-plano: 1rem;
+
+     /*variables color*/   
+    --bg-space: #0B0F1A;
+    --primary-green: #3DDC84;
+    --deep-blue: #1E3A8A;
+    --accent-star: #FFD700;
+    --text-light: #F0F4F8;
+    --link-color: #00aaff;
+
+      /*variables fuente*/   
+    --fuente-titulos: 'Poppins', sans-serif;
+    --fuente-texto: 'Open Sans', sans-serif;
+    --borde-radio: 20px;
+    --transition: 0.3s ease;
+    
+    
+}
+/* Configuración general del body con tipografía y centrado de página */
+body {
+    display: grid;
+    grid-auto-rows: min-content; 
+    gap: 1.25rem;               
+    font-family:var(--fuente-texto);
+    font-size:var(--texto-plano);
+    background-color:var(--bg-space);
+    color:var(--text-light);
+    margin: 0 auto;
+    padding: 2rem;
+    max-width: 1000px;
+    overflow-x: hidden;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+        "header"
+        "main"
+        "footer";
+    position: relative;
+  
+}
+/* Estilo del encabezado con grid*/
+header {
+    grid-area: header;
+    display: grid;
+    grid-template-columns: 1fr auto; 
+    align-items: center;          
+    border-bottom: 2px solid var(--primary-green);
+    margin-bottom: 1.25rem;
+    
+}
+
+/* Estilos para el h1 dentro de header */
+header h1 {
+    color: var(--accent-star);
+    font-family:var(--fuente-titulos);
+    font-size:var(--titulo); 
+    margin: 0.625rem 0;
+}
+
+/* Estilos para el p dentro de header */
+header p {
+    font-weight: bold;
+    color:var(--accent-star);
+}
+/* valores para h2 */
+  h2 { 
+    color:var(--primary-green);
+    font-family: var(--fuente-titulos); 
+    font-size: var(--subtitulo);     
+    margin-top:0.625rem;
+    margin-bottom:0.625rem;
+    text-align: center;
+   
+}
+/* valores para h3 */
+ h3 { 
+    color:var(--primary-green);
+    font-family: var(--fuente-titulos); 
+    font-size: var(--h3);     
+    margin-top:0.625rem;
+    margin-bottom:0.625rem;
+    text-align: center;
+   
+}
+
+/*parametros del main con grid*/
+main {
+     grid-area: main;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 
+        "presentacion presentacion senderismo frase"
+        "interes noche noche frase";
+    position: relative;
+  
+   
+}
+/* Estilo general para secciones */
+section {
+    padding:2rem;
+    border: 2px solid var(--accent-star);
+    border-radius:var(--borde-radio);
+    background-color:var(--deep-blue);
+}
+/* Estilo para sección de presentación */
+#presentacion {
+    grid-area: presentacion;
+    display: grid;
+    place-items: center;
+    text-align: center;  
+
+   
+}
+
+/* Estilo para sección de senderismo */
+#senderismo {
+     grid-area: senderismo; 
+     text-align: center;  
+}
+/* Estilo para sección de intereses con lista */
+#interes { 
+    grid-area: interes;
+    & ul {
+    list-style: none;     
+    padding: 0;
+    display: grid;         
+    row-gap:1.25rem;         
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+    }
+}
+
+/* sección de frase */
+#frase {
+     grid-area: frase; 
+         
+}
+/* Estilo para citas */
+blockquote {
+    margin: 4rem 0;    
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.6;
+     &:hover {
+    color:var(--primary-green);
+    text-shadow: 0 0 10px var(--primary-green);
+    }
+  }
+/* configuracion para sección de noche */
+#noche {
+     grid-area: noche;
+     text-align: center;  
+    
+      
+}
+/* ajuste de titulo en noche */
+#noche h2 {
+    margin-top: 2.5rem;
+}
+
+/* parametros para la img */
+img {
+    max-width: 100%;
+    height: auto; 
+    border-radius:var(--borde-radio);
+    transition:var(--transition);
+    &:hover {
+    transform:translateY(-0.5rem) scale(1.05);
+    transition: transform 0.3s ease;
+}
+}
+
+/* color,grid,centrar y margenes */
+footer {
+    grid-area: footer;
+    display: grid;                     
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 2rem;                          
+    justify-items: center;            
+    margin-top: 1.25rem;
+    background-color:var(--deep-blue);
+    padding: 2rem;
+    border: 2px solid var(--accent-star);
+    border-radius:var(--borde-radio);
+    
+
+}
+/* centrar los articulos */
+footer article{
+
+    display: grid;
+    place-items: center;  
+    gap:  0.3125rem;
+    cursor: pointer;
+}
+
+
+
+
+
+/* 3. espacio para el link */
+footer article a {
+  
+    color:var(--link-color);       
+    text-decoration: none;
+    font-weight: bold;
+    /* Efecto hover para los enlaces del footer */
+    &:hover {
+    color:var(--primary-green);
+    text-shadow: 0 0 10px var(--primary-green);
+    }
+}
+
+
+/*complementos para fondo estrellas y puerta de inicio con niebla*/
+
+/* Fondo espacial con estrellas animadas */
+.stars,
+.stars.twinkling,
+.stars.moving {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;       
+    pointer-events: none;  
+}
+/* colores para las estrellas */
+.stars {
+    background: 
+        radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #eee, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    opacity: 0.7;
+}
+
+/* Capa que parpadea (twinkling) */
+.twinkling {
+    /* ... resto igual ... */
+    animation-name: twinkle;
+    animation-duration: 2s;          
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-timing-function: ease-in-out;
+}
+/* opcacidad varia desde muy poco a mucho */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.02;
+     }
+    50%      { opacity: 1; 
+      }
+}
+
+/* Capa que se mueve lentamente (efecto viaje espacial) */
+
+@media (max-width: 768px) {
+    main {
+        grid-template-areas: 
+            "presentacion"
+            "senderismo"
+            "interes"
+            "frase"
+            "noche";
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* INTRO PANTALLA */
+#intro{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:grid;
+    place-items:center;
+    z-index:9999;
+}
+
+/* contenedor */
+.dungeon{
+    position:relative;
+    width:320px;
+    height:420px;
+}
+
+/* luz detrás de la puerta */
+.light{
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle,#FFD700,transparent 70%);
+    opacity:0;
+    transition:opacity 2s;
+}
+
+/* puertas */
+.door{
+    position:absolute;
+    width:50%;
+    height:100%;
+    background:linear-gradient(#2a2a2a,#000);
+    border:4px solid #444;
+    box-shadow:inset 0 0 20px #000;
+    transition:transform 2s ease;
+    backface-visibility: hidden;
+      border: 2px solid var(--accent-star);
+}
+
+.left-door{
+    left:0;
+    transform-origin:left;
+    border: 2px solid var(--accent-star);
+    
+}
+
+.right-door{
+    right:0;
+    transform-origin:right;
+    border: 2px solid var(--accent-star);
+}
+
+/* animación abrir */
+.open .left-door{
+    transform:rotateY(-110deg);
+}
+
+.open .right-door{
+    transform:rotateY(110deg);
+}
+
+/* luz cuando abre */
+.open .light{
+    opacity:1;
+}
+
+/* niebla */
+.fog{
+    position:absolute;
+    inset:-50px;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(255,255,255,0.3), transparent 60%),
+        radial-gradient(circle at 70% 60%, rgba(255,255,255,0.3), transparent 60%);
+    opacity:0;
+    animation:fogMove 6s infinite linear;
+}
+
+.showFog{
+    opacity:1;
+}
+
+@keyframes fogMove{
+    from{transform:translateX(-20px);}
+    to{transform:translateX(20px);}
+}
+
+/* botón */
+#enterBtn{
+    position:absolute;
+    bottom:-70px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 28px;
+    font-size:16px;
+    background:#FFD700;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+#enterBtn:hover{
+    background:#fff;
+}
